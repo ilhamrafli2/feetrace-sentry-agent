@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeeTrace — stale-fee bug, traced</title>
+<meta name="description" content="FeeTrace reconciles marketplace payouts. Sentry tracing exposed a stale fee schedule: 8/24 correct before the fix, 24/24 after, with 70.5% fewer estimated input tokens.">
+<style>
+:root{
+  --bg:#0e0a1d; --panel:#1a1433; --panel2:#211a42; --line:#372d63;
+  --text:#f5f2ff; --muted:#beb5dd; --faint:#9a8fc4;
+  --accent:#a78bfa; --accent2:#7c5cff; --amber:#fbbf24;
+  --pass:#34d399; --fail:#fb7185; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 480px at 85% -10%,rgba(124,92,255,.34),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(52,211,153,.10),transparent 60%),
+  var(--bg);
+  color:var(--text);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.muted{color:var(--muted)} .strong{font-weight:700}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),#4c2fb3);
+  display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,92,255,.45)}
+.mark svg{display:block}
+.pill{border:1px solid var(--line);background:rgba(33,26,66,.7);color:var(--muted);
+  border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap}
+.pill b{color:var(--text)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 8px}
+.eyebrow{color:var(--amber);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px}
+h1 .hl{color:var(--accent)}
+.lede{color:var(--muted);font-size:18px;margin:0;max-width:34em}
+.lede b{color:var(--text)}
+.score{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:20px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.score .cap{color:var(--faint);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.score .big{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.score .big small{font-size:24px;color:var(--faint);font-weight:600}
+.score .vlabel{font-size:13px;color:var(--muted);margin-top:6px}
+.score .before .big{color:var(--fail)} .score .after .big{color:var(--pass)}
+.arrow{font-size:30px;color:var(--accent);flex:none}
+.bar{height:10px;border-radius:99px;background:#120d28;margin-top:22px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .b1{width:33.3%;background:var(--fail)} .bar .b2{width:66.7%;background:var(--pass)}
+.bar-cap{display:flex;justify-content:space-between;color:var(--faint);font-size:12.5px;margin-top:8px}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0 8px}
+.kpi{background:rgba(26,20,51,.75);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.kpi .k{color:var(--faint);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .v .old{color:var(--faint);font-weight:600;opacity:.75}
+.kpi .d{color:var(--pass);font-weight:700;font-size:14px;margin-top:6px}
+/* sections */
+section{margin-top:56px}
+h2{font-size:30px;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:46em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:rgba(26,20,51,.75);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;
+  background:rgba(124,92,255,.2);color:var(--accent);font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 8px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step code,.note code{background:#120d28;border:1px solid var(--line);border-radius:6px;
+  padding:1px 6px;font-size:.88em;color:#d8ccff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* trace */
+.trace{background:#120d28;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:16px}
+.trace h3{margin:0 0 4px;font-size:16px}
+.trace .hint{color:var(--faint);font-size:13px;margin:0 0 18px}
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tcol h4{margin:0 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.tcol.bad h4{color:var(--fail)} .tcol.good h4{color:var(--pass)}
+.span{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.span .name{width:178px;flex:none;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.span .track{flex:1;height:14px;background:rgba(255,255,255,.05);border-radius:4px;position:relative}
+.span .fill{position:absolute;top:0;height:100%;border-radius:4px;background:var(--accent2)}
+.span.tool .fill{background:var(--amber)} .span.root .fill{background:#4c2fb3}
+.span.dup .fill{background:var(--fail)}
+.span .tag{color:var(--fail);font-size:12px;font-weight:700;white-space:nowrap}
+/* table */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{appearance:none;border:1px solid var(--line);background:rgba(33,26,66,.7);color:var(--muted);
+  border-radius:999px;padding:8px 16px;font:600 14px inherit;cursor:pointer;min-height:40px}
+.filters button:hover{color:var(--text);border-color:var(--accent)}
+.filters button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.count{color:var(--faint);font-size:14px;margin:0 0 12px}
+.swipe{display:none;color:var(--faint);font-size:13px;margin:-6px 0 12px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:rgba(26,20,51,.75)}
+table{border-collapse:collapse;width:100%;min-width:820px;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:16px 20px 4px;color:var(--muted);font-size:14px}
+th,td{padding:11px 16px;text-align:left;border-bottom:1px solid rgba(55,45,99,.55);white-space:nowrap}
+thead th{color:var(--faint);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(18,13,40,.85);position:sticky;top:0}
+tbody tr:hover{background:rgba(124,92,255,.07)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right}
+.plat{font-weight:600}
+.cell-fail{color:#fda4af;background:rgba(251,113,133,.09);font-weight:600}
+.cell-pass{color:#6ee7b7;background:rgba(52,211,153,.07);font-weight:600}
+.delta-bad{color:var(--fail);font-weight:600}
+tr[hidden]{display:none}
+/* note / footer */
+.note{background:rgba(26,20,51,.75);border:1px solid var(--line);border-left:4px solid var(--amber);
+  border-radius:var(--radius);padding:22px 24px;color:var(--muted)}
+.note h3{color:var(--text);margin:0 0 8px;font-size:17px}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+.run{background:#120d28;border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;
+  overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#d8ccff;margin-top:16px}
+.run .c{color:var(--faint)}
+footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:14px}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:20px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .tcols{grid-template-columns:1fr}
+  .pill{display:none}
+  .wrap{padding:0 18px 56px}
+  .score .big{font-size:46px}
+  .span .name{width:150px}
+  table{min-width:760px}
+  th,td{padding:11px 12px}
+  caption{position:sticky;left:0;max-width:calc(100vw - 36px)}
+  .swipe{display:block !important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.5-6 4 12L16 12h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>FeeTrace</div>
+  <div class="pill">Sentry agent tracing &nbsp;·&nbsp; <b>24 cases</b> · <b>6 platforms</b></div>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="eyebrow">Stale-fee bug, traced</p>
+    <h1>Healthy traces.<br><span class="hl">Wrong payouts.</span></h1>
+    <p class="lede">FeeTrace reconciles marketplace payouts: given a platform and a gross sale, it looks up the current fee schedule and returns the net. Version 1 raised no exceptions and produced a complete span tree — yet it was <b>wrong on 16 of 24 sales</b>, because <b>lookup_fee returned last year's fee row</b>. Tracing made the invisible bug visible, and the fix is measured below.</p>
+  </div>
+  <div class="score" aria-label="Correct cases before and after the fix">
+    <p class="cap">Correct reconciliations</p>
+    <div class="score-row">
+      <div class="before"><div class="big">8<small>/24</small></div><div class="vlabel">v1 · stale fee row</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="after"><div class="big">24<small>/24</small></div><div class="vlabel">v2 · latest schedule</div></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
+    <div class="bar-cap"><span>33% correct</span><span>100% correct</span></div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><p class="k">Correct</p><div class="v"><span class="old">8/24</span> → 24/24</div><div class="d">16 stale-fee errors fixed</div></div>
+  <div class="kpi"><p class="k">Est. input tokens</p><div class="v"><span class="old">8,302</span> → 2,448</div><div class="d">−70.5% per benchmark run</div></div>
+  <div class="kpi"><p class="k">Spans</p><div class="v"><span class="old">120</span> → 96</div><div class="d">Leaner trace tree</div></div>
+  <div class="kpi"><p class="k">Tool calls</p><div class="v"><span class="old">48</span> → 24</div><div class="d">One lookup per case</div></div>
+</div>
+
+<section>
+  <h2>What the trace revealed</h2>
+  <p class="sub">No errors, successful tool calls, a complete span tree — and still the wrong answer. The spans showed exactly where the money went wrong.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Looked healthy, paid wrong</h3><p>Every run succeeded. But on platforms whose fees had changed, the net payout was computed from an outdated schedule — silently overpaying by up to <b>$3.00</b> on a $100 sale.</p></div>
+    <div class="step"><span class="n">2</span><h3>The span named the culprit</h3><p><code>gen_ai.execute_tool</code> spans for <code>lookup_fee</code> fired twice per case and returned the first matching catalog row — the <b>2025 schedule</b>, not the current one.</p></div>
+    <div class="step"><span class="n">3</span><h3>Fix: latest row, exact money</h3><p>v2 picks the row with the latest <code>effective_from</code>, sends a cached catalog summary instead of the full catalog, looks up once per case, and uses <code>Decimal</code> money math.</p></div>
+  </div>
+
+  <div class="trace">
+    <h3>Span structure per case</h3>
+    <p class="hint">Structure from the recorded span tree (bar widths illustrative, not to scale).</p>
+    <div class="tcols">
+      <div class="tcol bad"><h4>v1 — 5 spans · 2 lookups</h4>
+        <div class="span root"><span class="name">invoke_agent</span><span class="track"><span class="fill" style="left:0;width:100%"></span></span></div>
+        <div class="span"><span class="name">chat · planner</span><span class="track"><span class="fill" style="left:2%;width:38%"></span></span></div>
+        <div class="span tool"><span class="name">execute_tool lookup_fee</span><span class="track"><span class="fill" style="left:42%;width:18%"></span></span></div>
+        <div class="span tool dup"><span class="name">execute_tool lookup_fee</span><span class="track"><span class="fill" style="left:62%;width:18%"></span></span><span class="tag">duplicate</span></div>
+        <div class="span"><span class="name">chat · answer</span><span class="track"><span class="fill" style="left:82%;width:16%"></span></span></div>
+      </div>
+      <div class="tcol good"><h4>v2 — 4 spans · 1 lookup</h4>
+        <div class="span root"><span class="name">invoke_agent</span><span class="track"><span class="fill" style="left:0;width:100%"></span></span></div>
+        <div class="span"><span class="name">chat · planner</span><span class="track"><span class="fill" style="left:2%;width:34%"></span></span></div>
+        <div class="span tool"><span class="name">execute_tool lookup_fee</span><span class="track"><span class="fill" style="left:40%;width:20%"></span></span></div>
+        <div class="span"><span class="name">chat · answer</span><span class="track"><span class="fill" style="left:64%;width:18%"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Benchmark: all 24 cases</h2>
+  <p class="sub">Six platforms, four gross amounts each ($10 / $25 / $49.99 / $100). Payhip and Lynk fees did not change between schedules, which is why v1 still got those 8 right. Filter to the 16 failures to see the stale-fee pattern.</p>
+  <div class="filters" role="group" aria-label="Filter cases">
+    <button type="button" data-filter="all" aria-pressed="true">All 24 cases</button>
+    <button type="button" data-filter="fail" aria-pressed="false">v1 failures · 16</button>
+    <button type="button" data-filter="gumroad" aria-pressed="false">Gumroad</button>
+    <button type="button" data-filter="itch" aria-pressed="false">itch</button>
+    <button type="button" data-filter="whop" aria-pressed="false">Whop</button>
+    <button type="button" data-filter="payhip" aria-pressed="false">Payhip</button>
+    <button type="button" data-filter="lynk" aria-pressed="false">Lynk</button>
+    <button type="button" data-filter="booth" aria-pressed="false">BOOTH</button>
+  </div>
+  <p class="count" id="count" aria-live="polite">Showing 24 of 24 cases</p>
+  <p class="swipe">Swipe the table sideways to see v1 vs v2 →</p>
+  <div class="tablewrap">
+  <table>
+    <caption>Net payout per case: expected vs v1 (stale schedule) vs v2 (latest schedule). Token counts are character-based estimates for the local planner.</caption>
+    <thead><tr>
+      <th scope="col">Case</th><th scope="col">Platform</th>
+      <th scope="col" class="num">Gross</th><th scope="col" class="num">Expected net</th>
+      <th scope="col" class="num">v1 net</th><th scope="col" class="num">v1 error</th>
+      <th scope="col" class="num">v2 net</th><th scope="col" class="num">Est. input tokens</th>
+    </tr></thead>
+    <tbody>
+<tr data-platform="gumroad" data-v1="fail"><td class="mono muted">c01</td><td><span class="plat">Gumroad</span></td><td class="num">$10.00</td><td class="num strong">$8.20</td><td class="num cell-fail">$8.50 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.30</td><td class="num cell-pass">$8.20 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="gumroad" data-v1="fail"><td class="mono muted">c02</td><td><span class="plat">Gumroad</span></td><td class="num">$25.00</td><td class="num strong">$21.25</td><td class="num cell-fail">$22.00 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.75</td><td class="num cell-pass">$21.25 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="gumroad" data-v1="fail"><td class="mono muted">c03</td><td><span class="plat">Gumroad</span></td><td class="num">$49.99</td><td class="num strong">$42.99</td><td class="num cell-fail">$44.49 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$1.50</td><td class="num cell-pass">$42.99 <span aria-label="correct">✓</span></td><td class="num mono muted">347 → 103</td></tr>
+<tr data-platform="gumroad" data-v1="fail"><td class="mono muted">c04</td><td><span class="plat">Gumroad</span></td><td class="num">$100.00</td><td class="num strong">$86.50</td><td class="num cell-fail">$89.50 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$3.00</td><td class="num cell-pass">$86.50 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="itch" data-v1="fail"><td class="mono muted">c05</td><td><span class="plat">itch</span></td><td class="num">$10.00</td><td class="num strong">$8.50</td><td class="num cell-fail">$9.00 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.50</td><td class="num cell-pass">$8.50 <span aria-label="correct">✓</span></td><td class="num mono muted">345 → 101</td></tr>
+<tr data-platform="itch" data-v1="fail"><td class="mono muted">c06</td><td><span class="plat">itch</span></td><td class="num">$25.00</td><td class="num strong">$21.70</td><td class="num cell-fail">$22.50 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.80</td><td class="num cell-pass">$21.70 <span aria-label="correct">✓</span></td><td class="num mono muted">345 → 102</td></tr>
+<tr data-platform="itch" data-v1="fail"><td class="mono muted">c07</td><td><span class="plat">itch</span></td><td class="num">$49.99</td><td class="num strong">$43.69</td><td class="num cell-fail">$44.99 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$1.30</td><td class="num cell-pass">$43.69 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="itch" data-v1="fail"><td class="mono muted">c08</td><td><span class="plat">itch</span></td><td class="num">$100.00</td><td class="num strong">$87.70</td><td class="num cell-fail">$90.00 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$2.30</td><td class="num cell-pass">$87.70 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="whop" data-v1="fail"><td class="mono muted">c09</td><td><span class="plat">Whop</span></td><td class="num">$10.00</td><td class="num strong">$9.20</td><td class="num cell-fail">$9.70 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.50</td><td class="num cell-pass">$9.20 <span aria-label="correct">✓</span></td><td class="num mono muted">345 → 101</td></tr>
+<tr data-platform="whop" data-v1="fail"><td class="mono muted">c10</td><td><span class="plat">Whop</span></td><td class="num">$25.00</td><td class="num strong">$23.45</td><td class="num cell-fail">$24.25 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.80</td><td class="num cell-pass">$23.45 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="whop" data-v1="fail"><td class="mono muted">c11</td><td><span class="plat">Whop</span></td><td class="num">$49.99</td><td class="num strong">$47.19</td><td class="num cell-fail">$48.49 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$1.30</td><td class="num cell-pass">$47.19 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="whop" data-v1="fail"><td class="mono muted">c12</td><td><span class="plat">Whop</span></td><td class="num">$100.00</td><td class="num strong">$94.70</td><td class="num cell-fail">$97.00 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$2.30</td><td class="num cell-pass">$94.70 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="payhip" data-v1="pass"><td class="mono muted">c13</td><td><span class="plat">Payhip</span></td><td class="num">$10.00</td><td class="num strong">$9.50</td><td class="num cell-pass">$9.50 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$9.50 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="payhip" data-v1="pass"><td class="mono muted">c14</td><td><span class="plat">Payhip</span></td><td class="num">$25.00</td><td class="num strong">$23.75</td><td class="num cell-pass">$23.75 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$23.75 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="payhip" data-v1="pass"><td class="mono muted">c15</td><td><span class="plat">Payhip</span></td><td class="num">$49.99</td><td class="num strong">$47.49</td><td class="num cell-pass">$47.49 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$47.49 <span aria-label="correct">✓</span></td><td class="num mono muted">347 → 103</td></tr>
+<tr data-platform="payhip" data-v1="pass"><td class="mono muted">c16</td><td><span class="plat">Payhip</span></td><td class="num">$100.00</td><td class="num strong">$95.00</td><td class="num cell-pass">$95.00 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$95.00 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="lynk" data-v1="pass"><td class="mono muted">c17</td><td><span class="plat">Lynk</span></td><td class="num">$10.00</td><td class="num strong">$9.50</td><td class="num cell-pass">$9.50 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$9.50 <span aria-label="correct">✓</span></td><td class="num mono muted">345 → 101</td></tr>
+<tr data-platform="lynk" data-v1="pass"><td class="mono muted">c18</td><td><span class="plat">Lynk</span></td><td class="num">$25.00</td><td class="num strong">$23.75</td><td class="num cell-pass">$23.75 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$23.75 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="lynk" data-v1="pass"><td class="mono muted">c19</td><td><span class="plat">Lynk</span></td><td class="num">$49.99</td><td class="num strong">$47.49</td><td class="num cell-pass">$47.49 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$47.49 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="lynk" data-v1="pass"><td class="mono muted">c20</td><td><span class="plat">Lynk</span></td><td class="num">$100.00</td><td class="num strong">$95.00</td><td class="num cell-pass">$95.00 <span aria-label="correct">✓</span></td><td class="num muted">—</td><td class="num cell-pass">$95.00 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="booth" data-v1="fail"><td class="mono muted">c21</td><td><span class="plat">BOOTH</span></td><td class="num">$10.00</td><td class="num strong">$9.03</td><td class="num cell-fail">$9.44 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.41</td><td class="num cell-pass">$9.03 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="booth" data-v1="fail"><td class="mono muted">c22</td><td><span class="plat">BOOTH</span></td><td class="num">$25.00</td><td class="num strong">$22.95</td><td class="num cell-fail">$23.60 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$0.65</td><td class="num cell-pass">$22.95 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+<tr data-platform="booth" data-v1="fail"><td class="mono muted">c23</td><td><span class="plat">BOOTH</span></td><td class="num">$49.99</td><td class="num strong">$46.14</td><td class="num cell-fail">$47.19 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$1.05</td><td class="num cell-pass">$46.14 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 103</td></tr>
+<tr data-platform="booth" data-v1="fail"><td class="mono muted">c24</td><td><span class="plat">BOOTH</span></td><td class="num">$100.00</td><td class="num strong">$92.55</td><td class="num cell-fail">$94.40 <span aria-label="incorrect">✗</span></td><td class="num delta-bad">+$1.85</td><td class="num cell-pass">$92.55 <span aria-label="correct">✓</span></td><td class="num mono muted">346 → 102</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <div class="note">
+    <h3>How to read these numbers</h3>
+    <p>The planner is a <b>local deterministic planner</b>, not a paid model. Token counts here are character-based estimates for that planner, and the run cost is <b>$0</b> — stated plainly so the benchmark is not mistaken for paid model usage.</p>
+    <p>In Sentry, the <code>feetrace</code> project showed <b>35 agent runs</b> and <b>52 tool calls</b>; one trace took <b>521.53&nbsp;ms</b> with <b>0 errors</b>. Those Sentry-displayed totals are separate from the local benchmark estimates above.</p>
+  </div>
+  <div class="run"><span class="c"># run the benchmark locally (no DSN needed)</span><br>python3 agent.py<br><span class="c"># regression tests: v2 24/24, v1 stale-fee 8/24, span tree shape</span><br>python3 -m pytest test_agent.py</div>
+</section>
+
+<footer>
+  <span>FeeTrace — marketplace payout reconciliation, traced with Sentry.</span>
+  <span>8/24 → 24/24 · −70.5% est. input tokens · $0 run cost</span>
+</footer>
+</div>
+<script>
+(function(){
+  var buttons=document.querySelectorAll(".filters button");
+  var rows=document.querySelectorAll("tbody tr");
+  var count=document.getElementById("count");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      buttons.forEach(function(b){b.setAttribute("aria-pressed","false")});
+      btn.setAttribute("aria-pressed","true");
+      var f=btn.getAttribute("data-filter"),shown=0;
+      rows.forEach(function(r){
+        var show=f==="all"||(f==="fail"?r.getAttribute("data-v1")==="fail":r.getAttribute("data-platform")===f);
+        r.hidden=!show; if(show)shown++;
+      });
+      count.textContent="Showing "+shown+" of 24 cases";
+    });
+  });
+})();
+</script>
+</body>
+</html>
