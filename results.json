@@ -1,0 +1,2930 @@
+[
+  {
+    "case": "c01",
+    "version": "v1",
+    "net": 8.5,
+    "expected": 8.2,
+    "correct": false,
+    "ms": 0.465,
+    "spans": [
+      {
+        "run_id": "58efeb655b59",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "58efeb655b59",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.005,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "58efeb655b59",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "58efeb655b59",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "58efeb655b59",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.46,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c02",
+    "version": "v1",
+    "net": 22.0,
+    "expected": 21.25,
+    "correct": false,
+    "ms": 0.083,
+    "spans": [
+      {
+        "run_id": "40c24968025e",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "40c24968025e",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "40c24968025e",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "40c24968025e",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "40c24968025e",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.08,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c03",
+    "version": "v1",
+    "net": 44.49,
+    "expected": 42.99,
+    "correct": false,
+    "ms": 0.055,
+    "spans": [
+      {
+        "run_id": "29f5e574da76",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 267,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "29f5e574da76",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "29f5e574da76",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "29f5e574da76",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "29f5e574da76",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.053,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 347
+  },
+  {
+    "case": "c04",
+    "version": "v1",
+    "net": 89.5,
+    "expected": 86.5,
+    "correct": false,
+    "ms": 0.041,
+    "spans": [
+      {
+        "run_id": "e558f21b4e19",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "e558f21b4e19",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "e558f21b4e19",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "e558f21b4e19",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "e558f21b4e19",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.039,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c05",
+    "version": "v1",
+    "net": 9.0,
+    "expected": 8.5,
+    "correct": false,
+    "ms": 0.044,
+    "spans": [
+      {
+        "run_id": "68fa5128400c",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 265,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "68fa5128400c",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "68fa5128400c",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.007,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "68fa5128400c",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "68fa5128400c",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.043,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 345
+  },
+  {
+    "case": "c06",
+    "version": "v1",
+    "net": 22.5,
+    "expected": 21.7,
+    "correct": false,
+    "ms": 0.044,
+    "spans": [
+      {
+        "run_id": "6dbf3086e8e0",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 265,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "6dbf3086e8e0",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "6dbf3086e8e0",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "6dbf3086e8e0",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "6dbf3086e8e0",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.042,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 345
+  },
+  {
+    "case": "c07",
+    "version": "v1",
+    "net": 44.99,
+    "expected": 43.69,
+    "correct": false,
+    "ms": 0.04,
+    "spans": [
+      {
+        "run_id": "e0389aaa3b5a",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "e0389aaa3b5a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "e0389aaa3b5a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "e0389aaa3b5a",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "e0389aaa3b5a",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.039,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c08",
+    "version": "v1",
+    "net": 90.0,
+    "expected": 87.7,
+    "correct": false,
+    "ms": 0.035,
+    "spans": [
+      {
+        "run_id": "054a31c17768",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "054a31c17768",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "054a31c17768",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "054a31c17768",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "054a31c17768",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.033,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c09",
+    "version": "v1",
+    "net": 9.7,
+    "expected": 9.2,
+    "correct": false,
+    "ms": 0.053,
+    "spans": [
+      {
+        "run_id": "e0a8fa117c23",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.015,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 265,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "e0a8fa117c23",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "e0a8fa117c23",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "e0a8fa117c23",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "e0a8fa117c23",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.052,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 345
+  },
+  {
+    "case": "c10",
+    "version": "v1",
+    "net": 24.25,
+    "expected": 23.45,
+    "correct": false,
+    "ms": 0.034,
+    "spans": [
+      {
+        "run_id": "a750aa8897c2",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "a750aa8897c2",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "a750aa8897c2",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "a750aa8897c2",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "a750aa8897c2",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.033,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c11",
+    "version": "v1",
+    "net": 48.49,
+    "expected": 47.19,
+    "correct": false,
+    "ms": 0.034,
+    "spans": [
+      {
+        "run_id": "45cffe564424",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "45cffe564424",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "45cffe564424",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "45cffe564424",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "45cffe564424",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.033,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c12",
+    "version": "v1",
+    "net": 97.0,
+    "expected": 94.7,
+    "correct": false,
+    "ms": 0.034,
+    "spans": [
+      {
+        "run_id": "abbab4c03795",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "abbab4c03795",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "abbab4c03795",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "abbab4c03795",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "abbab4c03795",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.033,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c13",
+    "version": "v1",
+    "net": 9.5,
+    "expected": 9.5,
+    "correct": true,
+    "ms": 0.045,
+    "spans": [
+      {
+        "run_id": "7eaeabf7b92d",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "7eaeabf7b92d",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "7eaeabf7b92d",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "7eaeabf7b92d",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "7eaeabf7b92d",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.044,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c14",
+    "version": "v1",
+    "net": 23.75,
+    "expected": 23.75,
+    "correct": true,
+    "ms": 0.045,
+    "spans": [
+      {
+        "run_id": "15f65c971480",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "15f65c971480",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "15f65c971480",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "15f65c971480",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "15f65c971480",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.043,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c15",
+    "version": "v1",
+    "net": 47.49,
+    "expected": 47.49,
+    "correct": true,
+    "ms": 0.036,
+    "spans": [
+      {
+        "run_id": "bd2e3ee6b3f9",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 267,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "bd2e3ee6b3f9",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "bd2e3ee6b3f9",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "bd2e3ee6b3f9",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "bd2e3ee6b3f9",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.034,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 347
+  },
+  {
+    "case": "c16",
+    "version": "v1",
+    "net": 95.0,
+    "expected": 95.0,
+    "correct": true,
+    "ms": 0.039,
+    "spans": [
+      {
+        "run_id": "d0a408ef15bb",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "d0a408ef15bb",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "d0a408ef15bb",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "d0a408ef15bb",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "d0a408ef15bb",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.037,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c17",
+    "version": "v1",
+    "net": 9.5,
+    "expected": 9.5,
+    "correct": true,
+    "ms": 0.033,
+    "spans": [
+      {
+        "run_id": "6e2776b57021",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 265,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "6e2776b57021",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "6e2776b57021",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "6e2776b57021",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "6e2776b57021",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.032,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 345
+  },
+  {
+    "case": "c18",
+    "version": "v1",
+    "net": 23.75,
+    "expected": 23.75,
+    "correct": true,
+    "ms": 0.033,
+    "spans": [
+      {
+        "run_id": "6d427be51c8b",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "6d427be51c8b",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "6d427be51c8b",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "6d427be51c8b",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "6d427be51c8b",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.031,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c19",
+    "version": "v1",
+    "net": 47.49,
+    "expected": 47.49,
+    "correct": true,
+    "ms": 0.047,
+    "spans": [
+      {
+        "run_id": "43dc5243dadb",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "43dc5243dadb",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "43dc5243dadb",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "43dc5243dadb",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "43dc5243dadb",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.046,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c20",
+    "version": "v1",
+    "net": 95.0,
+    "expected": 95.0,
+    "correct": true,
+    "ms": 0.032,
+    "spans": [
+      {
+        "run_id": "44e51b3dfb55",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "44e51b3dfb55",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "44e51b3dfb55",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "44e51b3dfb55",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "44e51b3dfb55",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.031,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c21",
+    "version": "v1",
+    "net": 9.44,
+    "expected": 9.03,
+    "correct": false,
+    "ms": 0.034,
+    "spans": [
+      {
+        "run_id": "1f08712d2110",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "1f08712d2110",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "1f08712d2110",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "1f08712d2110",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "1f08712d2110",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.033,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c22",
+    "version": "v1",
+    "net": 23.6,
+    "expected": 22.95,
+    "correct": false,
+    "ms": 0.053,
+    "spans": [
+      {
+        "run_id": "c2c532c3975a",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "c2c532c3975a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "c2c532c3975a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "c2c532c3975a",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "c2c532c3975a",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.052,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c23",
+    "version": "v1",
+    "net": 47.19,
+    "expected": 46.14,
+    "correct": false,
+    "ms": 0.038,
+    "spans": [
+      {
+        "run_id": "ff877a42aa8f",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "ff877a42aa8f",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "ff877a42aa8f",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "ff877a42aa8f",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "ff877a42aa8f",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.037,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c24",
+    "version": "v1",
+    "net": 94.4,
+    "expected": 92.55,
+    "correct": false,
+    "ms": 0.032,
+    "spans": [
+      {
+        "run_id": "9ef07489bf1d",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 266,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "9ef07489bf1d",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "9ef07489bf1d",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "9ef07489bf1d",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "9ef07489bf1d",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.03,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v1"
+        }
+      }
+    ],
+    "input_tokens_est": 346
+  },
+  {
+    "case": "c01",
+    "version": "v2",
+    "net": 8.2,
+    "expected": 8.2,
+    "correct": true,
+    "ms": 0.178,
+    "spans": [
+      {
+        "run_id": "86edf9366961",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "86edf9366961",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.113,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "86edf9366961",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "86edf9366961",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.176,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c02",
+    "version": "v2",
+    "net": 21.25,
+    "expected": 21.25,
+    "correct": true,
+    "ms": 0.039,
+    "spans": [
+      {
+        "run_id": "04abfedd53d1",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.006,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "04abfedd53d1",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.004,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "04abfedd53d1",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "04abfedd53d1",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.037,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c03",
+    "version": "v2",
+    "net": 42.99,
+    "expected": 42.99,
+    "correct": true,
+    "ms": 0.038,
+    "spans": [
+      {
+        "run_id": "f8fd28c6f03a",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 23,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "f8fd28c6f03a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "f8fd28c6f03a",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.015,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "f8fd28c6f03a",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.036,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 103
+  },
+  {
+    "case": "c04",
+    "version": "v2",
+    "net": 86.5,
+    "expected": 86.5,
+    "correct": true,
+    "ms": 0.028,
+    "spans": [
+      {
+        "run_id": "0049d15971c6",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "0049d15971c6",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "0049d15971c6",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "0049d15971c6",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.026,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c05",
+    "version": "v2",
+    "net": 8.5,
+    "expected": 8.5,
+    "correct": true,
+    "ms": 0.02,
+    "spans": [
+      {
+        "run_id": "1bb8d9267261",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 21,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "1bb8d9267261",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.003,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "1bb8d9267261",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "1bb8d9267261",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.018,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 101
+  },
+  {
+    "case": "c06",
+    "version": "v2",
+    "net": 21.7,
+    "expected": 21.7,
+    "correct": true,
+    "ms": 0.023,
+    "spans": [
+      {
+        "run_id": "31315c611489",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "31315c611489",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "31315c611489",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "31315c611489",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.021,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c07",
+    "version": "v2",
+    "net": 43.69,
+    "expected": 43.69,
+    "correct": true,
+    "ms": 0.018,
+    "spans": [
+      {
+        "run_id": "c366eabc0f22",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "c366eabc0f22",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "c366eabc0f22",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "c366eabc0f22",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c08",
+    "version": "v2",
+    "net": 87.7,
+    "expected": 87.7,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "90e2a2ed9bd6",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "90e2a2ed9bd6",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "90e2a2ed9bd6",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "90e2a2ed9bd6",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c09",
+    "version": "v2",
+    "net": 9.2,
+    "expected": 9.2,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "f100d2d359a1",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 21,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "f100d2d359a1",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "f100d2d359a1",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "f100d2d359a1",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 101
+  },
+  {
+    "case": "c10",
+    "version": "v2",
+    "net": 23.45,
+    "expected": 23.45,
+    "correct": true,
+    "ms": 0.043,
+    "spans": [
+      {
+        "run_id": "53afd9775fd0",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "53afd9775fd0",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "53afd9775fd0",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "53afd9775fd0",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.041,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c11",
+    "version": "v2",
+    "net": 47.19,
+    "expected": 47.19,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "2c07aff5300d",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "2c07aff5300d",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "2c07aff5300d",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "2c07aff5300d",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c12",
+    "version": "v2",
+    "net": 94.7,
+    "expected": 94.7,
+    "correct": true,
+    "ms": 0.022,
+    "spans": [
+      {
+        "run_id": "93cb03d90d5a",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "93cb03d90d5a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.007,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "93cb03d90d5a",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "93cb03d90d5a",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.021,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c13",
+    "version": "v2",
+    "net": 9.5,
+    "expected": 9.5,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "2df6d2222fd2",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "2df6d2222fd2",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "2df6d2222fd2",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "2df6d2222fd2",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c14",
+    "version": "v2",
+    "net": 23.75,
+    "expected": 23.75,
+    "correct": true,
+    "ms": 0.022,
+    "spans": [
+      {
+        "run_id": "bb98949096d0",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "bb98949096d0",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "bb98949096d0",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "bb98949096d0",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.021,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c15",
+    "version": "v2",
+    "net": 47.49,
+    "expected": 47.49,
+    "correct": true,
+    "ms": 0.016,
+    "spans": [
+      {
+        "run_id": "689a0fa174d9",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 23,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "689a0fa174d9",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "689a0fa174d9",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "689a0fa174d9",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.015,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 103
+  },
+  {
+    "case": "c16",
+    "version": "v2",
+    "net": 95.0,
+    "expected": 95.0,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "c75d79ca344f",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "c75d79ca344f",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "c75d79ca344f",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "c75d79ca344f",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.015,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c17",
+    "version": "v2",
+    "net": 9.5,
+    "expected": 9.5,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "9a968dc9afdc",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 21,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "9a968dc9afdc",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "9a968dc9afdc",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "9a968dc9afdc",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 101
+  },
+  {
+    "case": "c18",
+    "version": "v2",
+    "net": 23.75,
+    "expected": 23.75,
+    "correct": true,
+    "ms": 0.022,
+    "spans": [
+      {
+        "run_id": "c6156f93c27d",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "c6156f93c27d",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "c6156f93c27d",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "c6156f93c27d",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.021,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c19",
+    "version": "v2",
+    "net": 47.49,
+    "expected": 47.49,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "aa15e37a59cf",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "aa15e37a59cf",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "aa15e37a59cf",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "aa15e37a59cf",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c20",
+    "version": "v2",
+    "net": 95.0,
+    "expected": 95.0,
+    "correct": true,
+    "ms": 0.016,
+    "spans": [
+      {
+        "run_id": "303d081b2461",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "303d081b2461",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "303d081b2461",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "303d081b2461",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.015,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c21",
+    "version": "v2",
+    "net": 9.03,
+    "expected": 9.03,
+    "correct": true,
+    "ms": 0.023,
+    "spans": [
+      {
+        "run_id": "713c45e6abbb",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "713c45e6abbb",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "713c45e6abbb",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "713c45e6abbb",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.022,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c22",
+    "version": "v2",
+    "net": 22.95,
+    "expected": 22.95,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "15bb7444a680",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "15bb7444a680",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "15bb7444a680",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "15bb7444a680",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  },
+  {
+    "case": "c23",
+    "version": "v2",
+    "net": 46.14,
+    "expected": 46.14,
+    "correct": true,
+    "ms": 0.017,
+    "spans": [
+      {
+        "run_id": "17ce087ad94f",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 23,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "17ce087ad94f",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.002,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "17ce087ad94f",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "17ce087ad94f",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 0.016,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 103
+  },
+  {
+    "case": "c24",
+    "version": "v2",
+    "net": 92.55,
+    "expected": 92.55,
+    "correct": true,
+    "ms": 3.066,
+    "spans": [
+      {
+        "run_id": "2d8d5af5e29a",
+        "name": "chat planner",
+        "op": "gen_ai.chat",
+        "ms": 0.001,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 22,
+          "gen_ai.usage.output_tokens": 24
+        }
+      },
+      {
+        "run_id": "2d8d5af5e29a",
+        "name": "execute_tool lookup_fee",
+        "op": "gen_ai.execute_tool",
+        "ms": 0.005,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.tool.name": "lookup_fee"
+        }
+      },
+      {
+        "run_id": "2d8d5af5e29a",
+        "name": "chat answer",
+        "op": "gen_ai.chat",
+        "ms": 0.0,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.request.model": "local-deterministic-planner",
+          "gen_ai.usage.input_tokens": 80,
+          "gen_ai.usage.output_tokens": 32
+        }
+      },
+      {
+        "run_id": "2d8d5af5e29a",
+        "name": "invoke_agent feetrace",
+        "op": "gen_ai.invoke_agent",
+        "ms": 3.064,
+        "status": "ok",
+        "attrs": {
+          "gen_ai.agent.name": "feetrace",
+          "version": "v2"
+        }
+      }
+    ],
+    "input_tokens_est": 102
+  }
+]

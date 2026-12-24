@@ -1,0 +1,146 @@
+[
+  {
+    "id": "c01",
+    "platform": "gumroad",
+    "gross": 10,
+    "expected": 8.2
+  },
+  {
+    "id": "c02",
+    "platform": "gumroad",
+    "gross": 25,
+    "expected": 21.25
+  },
+  {
+    "id": "c03",
+    "platform": "gumroad",
+    "gross": 49.99,
+    "expected": 42.99
+  },
+  {
+    "id": "c04",
+    "platform": "gumroad",
+    "gross": 100,
+    "expected": 86.5
+  },
+  {
+    "id": "c05",
+    "platform": "itch",
+    "gross": 10,
+    "expected": 8.5
+  },
+  {
+    "id": "c06",
+    "platform": "itch",
+    "gross": 25,
+    "expected": 21.7
+  },
+  {
+    "id": "c07",
+    "platform": "itch",
+    "gross": 49.99,
+    "expected": 43.69
+  },
+  {
+    "id": "c08",
+    "platform": "itch",
+    "gross": 100,
+    "expected": 87.7
+  },
+  {
+    "id": "c09",
+    "platform": "whop",
+    "gross": 10,
+    "expected": 9.2
+  },
+  {
+    "id": "c10",
+    "platform": "whop",
+    "gross": 25,
+    "expected": 23.45
+  },
+  {
+    "id": "c11",
+    "platform": "whop",
+    "gross": 49.99,
+    "expected": 47.19
+  },
+  {
+    "id": "c12",
+    "platform": "whop",
+    "gross": 100,
+    "expected": 94.7
+  },
+  {
+    "id": "c13",
+    "platform": "payhip",
+    "gross": 10,
+    "expected": 9.5
+  },
+  {
+    "id": "c14",
+    "platform": "payhip",
+    "gross": 25,
+    "expected": 23.75
+  },
+  {
+    "id": "c15",
+    "platform": "payhip",
+    "gross": 49.99,
+    "expected": 47.49
+  },
+  {
+    "id": "c16",
+    "platform": "payhip",
+    "gross": 100,
+    "expected": 95.0
+  },
+  {
+    "id": "c17",
+    "platform": "lynk",
+    "gross": 10,
+    "expected": 9.5
+  },
+  {
+    "id": "c18",
+    "platform": "lynk",
+    "gross": 25,
+    "expected": 23.75
+  },
+  {
+    "id": "c19",
+    "platform": "lynk",
+    "gross": 49.99,
+    "expected": 47.49
+  },
+  {
+    "id": "c20",
+    "platform": "lynk",
+    "gross": 100,
+    "expected": 95.0
+  },
+  {
+    "id": "c21",
+    "platform": "booth",
+    "gross": 10,
+    "expected": 9.03
+  },
+  {
+    "id": "c22",
+    "platform": "booth",
+    "gross": 25,
+    "expected": 22.95
+  },
+  {
+    "id": "c23",
+    "platform": "booth",
+    "gross": 49.99,
+    "expected": 46.14
+  },
+  {
+    "id": "c24",
+    "platform": "booth",
+    "gross": 100,
+    "expected": 92.55
+  }
+]
