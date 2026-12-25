@@ -25,11 +25,11 @@ The fix picks the row with the latest `effective_from`, sends a cached catalog
 summary instead of the full catalog, performs one lookup per case, and uses
 `Decimal` money math.
 
-In the Sentry project `feetrace` (organization `StamfordZkc`), AI Agents showed
-35 agent runs and 52 tool calls. One `feetrace` trace took 521.53 ms with
-0 errors, 62 LLM calls, 46 tool calls, and 8,559 total tokens as displayed by
-Sentry. Those Sentry-displayed totals are separate from the local benchmark's
-character-based token estimates above.
+In the Sentry project `feetrace` (organization `StamfordZkc`), the Agents view
+showed 48 agent runs and 72 tool calls — the full benchmark: 24 v1 runs plus
+24 v2 runs, with 48 plus 24 `lookup_fee` calls. Every recorded span completed
+without an error. Those Sentry-displayed totals match the local benchmark
+totals above; the token counts remain character-based estimates.
 
 ## Run it
 

@@ -258,7 +258,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
   <div class="note">
     <h3>How to read these numbers</h3>
     <p>The planner is a <b>local deterministic planner</b>, not a paid model. Token counts here are character-based estimates for that planner, and the run cost is <b>$0</b> — stated plainly so the benchmark is not mistaken for paid model usage.</p>
-    <p>In Sentry, the <code>feetrace</code> project showed <b>35 agent runs</b> and <b>52 tool calls</b>; one trace took <b>521.53&nbsp;ms</b> with <b>0 errors</b>. Those Sentry-displayed totals are separate from the local benchmark estimates above.</p>
+    <p>In Sentry, the <code>feetrace</code> project showed <b>48 agent runs</b> and <b>72 tool calls</b> — the full benchmark: 24 v1 runs + 24 v2 runs, with 48 + 24 <code>lookup_fee</code> calls. Every recorded span completed without an error. Those Sentry-displayed totals match the local benchmark totals above; the token counts remain character-based estimates.</p>
   </div>
   <div class="run"><span class="c"># run the benchmark locally (no DSN needed)</span><br>python3 agent.py<br><span class="c"># regression tests: v2 24/24, v1 stale-fee 8/24, span tree shape</span><br>python3 -m pytest test_agent.py</div>
 </section>
