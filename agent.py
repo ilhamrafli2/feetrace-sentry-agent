@@ -38,11 +38,26 @@ class Tracer:
         t0 = time.perf_counter(); status = "ok"; out = None
         ctx = None
         if self.sentry:
-            try:
-                ctx = self.sentry.start_span(name=name, attributes={"op": op, "sentry.op": op, "gen_ai.operation.name": op, **attrs})
-            except TypeError:
-                ctx = self.sentry.start_span(op=op, name=name)
-            ctx.__enter__()
+            # SDK signatures differ across versions: some reject
+            # attributes=, others reject op= (Sentry issue 7916890426).
+            # Try each known form, then name-only; tracing must never
+            # crash the reconciliation itself.
+            for kwargs in (
+                {"name": name, "attributes": {"op": op, "sentry.op": op,
+                                              "gen_ai.operation.name": op, **attrs}},
+                {"op": op, "name": name},
+                {"name": name},
+            ):
+                try:
+                    ctx = self.sentry.start_span(**kwargs)
+                    break
+                except TypeError:
+                    ctx = None
+            if ctx is not None:
+                try:
+                    ctx.__enter__()
+                except Exception:
+                    ctx = None
             for k, v in attrs.items():
                 if hasattr(ctx, "set_attribute"):
                     ctx.set_attribute(k, v)
@@ -57,9 +72,12 @@ class Tracer:
             self.spans.append({"run_id": self.run_id, "name": name, "op": op,
                                "ms": ms, "status": status, "attrs": attrs})
             if ctx:
-                if hasattr(ctx, "set_status"):
-                    ctx.set_status("ok" if status == "ok" else "internal_error")
-                ctx.__exit__(None, None, None)
+                try:
+                    if hasattr(ctx, "set_status"):
+                        ctx.set_status("ok" if status == "ok" else "internal_error")
+                    ctx.__exit__(None, None, None)
+                except Exception:
+                    pass  # a tracing failure must not mask the result
 
 def est_tokens(text): return max(1, round(len(text) / 4))
 
